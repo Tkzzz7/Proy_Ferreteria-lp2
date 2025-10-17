@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="description" content="FerreMarket - Todo para construir, reparar y mejorar tu espacio">
+<meta name="author" content="FerreMarket Team">
+
+<title>FerreMarket | Ferretería Online</title>
+
+<!-- Bootstrap core CSS -->
+<link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+
+<!-- Custom styles -->
+<link rel="stylesheet" th:href="@{/css/heroic-features.css}">
+
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .jumbotron {
+    background-color: #343a40;
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 0.5rem;
+  }
+  .card-footer {
+    background-color: #fff;
+  }
+  .btn-ferre {
+    background-color: #ffc107;
+    color: #212529;
+    font-weight: bold;
+  }
+  .btn-ferre:hover {
+    background-color: #e0a800;
+  }
+</style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div th:include="usuario/template_usuario.html::header" th:if="${sesion==null}"></div>
+    <div th:include="usuario/template_usuario.html::header-user" th:unless="${sesion==null}"></div>
+
+    <!-- Page Content -->
+    <div class="container">
+
+        <!-- Jumbotron Header -->
+        <header class="jumbotron my-4 text-center">
+            <h1 class="display-4">🔧 Bienvenido a FerreMarket</h1>
+            <p class="lead">Tu ferretería online de confianza: herramientas, materiales y soluciones para cada proyecto</p>
+            <a href="#" class="btn btn-ferre btn-lg mt-3">Explorar productos</a>
+        </header>
+
+        <!-- Page Features -->
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4" th:each="producto : ${productos}">
+                <div class="card h-100 border-warning shadow-sm">
+                    <img class="card-img-top" th:src="@{/images/{img} (img=${producto.imagen})}" alt="imagen de producto">
+                    <div class="card-body">
+                        <h5 class="card-title font-weight-bold text-uppercase" th:text="${producto.nombre}"></h5>
+                        <p class="card-text text-muted" th:text="${producto.descripcion}"></p>
+                    </div>
+                    <div class="card-footer">
+                        <a th:href="@{/productohome/{id} (id=${producto.id})}" class="btn btn-ferre btn-block">🔍 Ver producto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /.row -->
+
+    </div>
+    <!-- /.container -->
+
+    <!-- Footer -->
+    <div th:include="usuario/template_usuario.html::footer"></div>
+
+    <!-- Bootstrap core JavaScript -->
+    <script th:src="@{vendor/jquery/jquery.min.js}"></script>
+    <script th:src="@{vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>

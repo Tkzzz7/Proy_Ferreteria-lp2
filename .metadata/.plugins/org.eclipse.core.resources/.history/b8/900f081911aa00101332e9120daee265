@@ -1,0 +1,62 @@
+package com.cibertec.ferremarket.controller;
+
+import com.cibertec.ferremarket.model.Producto;
+import com.cibertec.ferremarket.service.ProductoService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.List;
+import java.util.UUID;
+
+@Controller
+public class ProductoController {
+
+    @Autowired
+    private ProductoService productoService;
+
+    @GetMapping("/productos")
+    public String mostrarProductos(Model model) {
+        List<Producto> productos = productoService.listarTodos();
+        model.addAttribute("productos", productos);
+        return "productos";
+    }
+
+    @GetMapping("/productos/nuevo")
+    public String mostrarFormulario(Model model) {
+        model.addAttribute("producto", new Producto());
+        return "formulario_producto";
+    }
+
+    @PostMapping("/productos/guardar")
+    public String guardarProducto(@ModelAttribute Producto producto,
+                                  @RequestParam(value = "imagenFile", required = false) MultipartFile imagenFile,
+                                  RedirectAttributes redirectAttrs) {
+
+        try {
+            if (imagenFile != null && !imagenFile.isEmpty()) {
+                String extension = getExtension(imagenFile.getOriginalFilename());
+                String nombreUnico = UUID.randomUUID().toString() + "." + extension;
+                String ruta = System.getProperty("user.dir") + "/src/main/resources/static/img/";
+                Path rutaCompleta = Paths.get(ruta + nombreUnico);
+                Files.write(rutaCompleta, imagenFile.getBytes());
+                producto.setImagen(nombreUnico);
+            } else {
+                producto.setImagen("default.jpg");
+            }
+
+            productoService.guardar(producto);
+            redirectAttrs.addFlashAttribute("mensaje", "Producto guardado correctamente");
+        } catch (Exception e) {
+            e.printStackTrace();
+            redirectAttrs.addFlashAttribute("error", "Error al guardar el producto");
+        }
+
+        return "redirect:/productos";
+    }
+
+}

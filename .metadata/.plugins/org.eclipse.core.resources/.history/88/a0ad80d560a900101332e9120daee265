@@ -1,0 +1,24 @@
+package com.cibertec.ferremarket.controller;
+
+import com.cibertec.ferremarket.model.Producto;
+import com.cibertec.ferremarket.service.ProductoService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
+
+@Controller
+public class ProductoController {
+
+    @Autowired
+    private ProductoService productoService;
+
+    @GetMapping("/productos")
+    public String mostrarProductos(Model model) {
+        List<Producto> productos = productoService.listarTodos();
+        model.addAttribute("productos", productos);
+        return "productos";
+    }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FerreMarket | Catálogo de Productos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/productos.css}">
+</head>
+<body>
+
+<header>
+    <h1>FerreMarket</h1>
+    <p>Panel de administración de productos ferreteros</p>
+</header>
+
+<div class="container">
+    <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div class="top-bar">
+        <h2>Productos disponibles</h2>
+        <a class="btn-agregar" th:href="@{/productos/nuevo}">+ Agregar producto</a>
+    </div>
+
+    <div class="grid">
+        <div class="card" th:each="producto : ${productos}">
+            <img th:src="@{'/' + ${producto.imagen}}" alt="Imagen del producto"
+                 onerror="this.src='/default.jpg'">
+            <div class="card-body">
+                <div class="card-title" th:text="${producto.nombre}">Nombre</div>
+                <div class="card-text" th:text="${producto.descripcion}">Descripción</div>
+                <div class="card-code">Código: <span th:text="${producto.codigo}">---</span></div>
+                <div class="price">S/ <span th:text="${producto.precio}">0.00</span></div>
+
+                <div class="card-actions">
+                    <a class="btn-editar" th:href="@{'/productos/editar/' + ${producto.id}}">Editar</a>
+                    <a class="btn-eliminar" th:href="@{'/productos/eliminar/' + ${producto.id}}"
+                       onclick="return confirm('¿Estás seguro de eliminar este producto?')">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

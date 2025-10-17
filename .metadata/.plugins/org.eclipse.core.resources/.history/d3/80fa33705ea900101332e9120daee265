@@ -1,0 +1,5 @@
+package com.cibertec.ferremarket.model;
+
+public class Producto {
+
+}

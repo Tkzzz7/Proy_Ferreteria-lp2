@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="description" content="FerreMarket - Ferretería online con herramientas, materiales y soluciones para tu hogar o negocio">
+<meta name="author" content="FerreMarket Team">
+
+<title>FerreMarket | Ferretería Online</title>
+
+<!-- Bootstrap core CSS -->
+<link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/css/heroic-features.css}">
+
+<style>
+  .navbar-brand {
+    font-weight: bold;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+  .btn-ferre {
+    background-color: #ffc107;
+    color: #212529;
+    font-weight: bold;
+    border: none;
+  }
+  .btn-ferre:hover {
+    background-color: #e0a800;
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- Header para visitantes -->
+<div th:fragment="header">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" th:href="@{/}">🔧 FerreMarket</a>
+
+      <form class="form-inline my-2 my-lg-0" method="post" th:action="@{/search}">
+        <input class="form-control mr-sm-2" type="search" placeholder="Buscar producto..." name="nombre" autocomplete="off">
+        <button class="btn btn-ferre my-2 my-sm-0" type="submit">Buscar</button>
+      </form>
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse"
+        data-target="#navbarResponsive" aria-controls="navbarResponsive"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" th:href="@{/getCart}">🛒 Carrito</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/usuario/login}">🔐 Iniciar sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Header para usuarios logueados -->
+<div th:fragment="header-user">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" th:href="@{/}">🔧 FerreMarket</a>
+
+      <form class="form-inline my-2 my-lg-0" method="post" th:action="@{/search}">
+        <input class="form-control mr-sm-2" type="search" placeholder="Buscar producto..." name="nombre" autocomplete="off">
+        <button class="btn btn-ferre my-2 my-sm-0" type="submit">Buscar</button>
+      </form>
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse"
+        data-target="#navbarResponsive" aria-controls="navbarResponsive"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink"
+              role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              👤 Usuario
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+              <a class="dropdown-item" th:href="@{/usuario/compras}">📦 Mis compras</a>
+              <a class="dropdown-item" th:href="@{/getCart}">🛒 Carrito</a>
+              <a class="dropdown-item" th:href="@{/usuario/cerrar}">🚪 Cerrar sesión</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Footer -->
+<div th:fragment="footer">
+  <footer class="py-4 bg-dark">
+    <div class="container">
+      <p class="m-0 text-center text-white">© 2025 FerreMarket – Soluciones para construir, reparar y mejorar</p>
+    </div>
+  </footer>
+</div>
+
+<!-- Bootstrap core JavaScript -->
+<script th:src="@{vendor/jquery/jquery.min.js}"></script>
+<script th:src="@{vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>
